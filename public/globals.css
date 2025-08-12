@@ -1,9 +1,0 @@
-:root {
-    --color-primary: #00FFF;
-
-}
-
-.bg-primary {
-    /* background-color: var(--color-primary); */
-    background-color: red;
-}

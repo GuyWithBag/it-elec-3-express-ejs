@@ -1,35 +1,27 @@
-const http = require('http')
-const fs = require('fs') 
+const express = require("express") 
+const app = express()
+const port = 8000
+const { hello, students, fullnames } = require('./mymodule')
 
-const server = http.createServer((req, res) => {
-    res.setHeader('Content-Type', 'text/html')
-    let myurl = './views/' 
-
-    if (req.url == '/') {
-        myurl += 'index.html'
-        res.statusCode = 200
-    } else if (req.url == '/about') {
-        myurl += 'about.html' 
-        res.statusCode = 200
-    } else {
-        myurl += 'error.html'
-        res.statusCode = 404
-    }
-
-    fs.readFile(myurl, (err, data) => {
-        if (err) {
-            console.log(err)
-        } else {
-            res.write(data)
-            res.end() 
-        }
-    })
-
-}) 
+app.set('view engine', 'ejs') 
 
 
-
-server.listen(3000, 'localhost', () => {
-    console.log(`listen`)
+app.get('/', (req, res) => {
+        res.render('index', {heading: 'ex batallion music'}) 
 
 })
+
+app.get('/about', (req, res) => {
+        res.render('about', {
+            studentData: students, 
+            helloFunc: hello
+        }) 
+})
+
+app.listen(
+    port, 
+    (req, res) => {
+        console.log(`Server is running on PORT: ${port}`)
+        console.log(students)
+    }
+)
